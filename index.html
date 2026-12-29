@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=27" />
+  <link rel="stylesheet" href="./style.css?v=28" />
 </head>
 <body>
   <div id="app">
@@ -256,22 +256,32 @@
 
           <!-- Primary: Companion Browser Extension -->
           <div class="sync-card">
-            <div class="sync-card-title">方式一：浏览器同步插件一键导入</div>
+            <div class="sync-card-title">方式一：Read List 插件一键无缝同步</div>
             <p class="sync-card-desc">
-              在浏览器打开豆瓣「读过」或微信读书书架，点击 Read List 插件图标即可直接同步到本页，多平台自动智能去重并合并短评与评分。
+              安装 Read List 插件后，点击下方按钮自动打开豆瓣或微信读书；完成登录/扫码后无需再点插件，将自动读取书单、跨平台智能去重并返回本页。
             </p>
             <div class="sync-status-row">
               <span id="extSyncStatus" class="sync-pill">
                 <span class="sync-dot" aria-hidden="true"></span>
-                <span>已就绪 · 等待插件推送</span>
+                <span>未检测到插件 · 安装后即可一键直连</span>
               </span>
             </div>
-            <details class="sync-guide">
-              <summary>没有安装插件？查看 30 秒豆瓣 CSV 导出步骤</summary>
+            <div id="extDirectActions" class="sync-direct-actions hidden">
+              <div class="sync-direct-btns">
+                <button id="btnSyncDoubanDirect" class="pill-btn solid-primary" type="button">一键同步豆瓣「读过」</button>
+                <button id="btnSyncWeReadDirect" class="pill-btn outline-btn" type="button">一键同步微信读书</button>
+              </div>
+              <label class="sync-direct-opt">
+                <input id="chkDirectWeReadFinished" type="checkbox" />
+                <span>微信读书仅同步标记为「已读完」的书</span>
+              </label>
+            </div>
+            <details id="extInstallGuide" class="sync-guide">
+              <summary>没有安装插件？查看安装与 30 秒 CSV 导出步骤</summary>
               <ol class="guide-steps">
                 <li>在 Chrome / Edge 安装 <strong>Read List</strong>（或开源的 <strong>DouBanExport</strong> 插件）；</li>
-                <li>登录豆瓣读书「读过」页面，点击导出获得 <code>.csv</code> 文件；</li>
-                <li>直接把文件拖进本页面任意位置，即刻生成你的世界阅读版图。</li>
+                <li>安装 Read List 后刷新本页，上方会自动出现「一键同步豆瓣 / 微信读书」直达按钮；</li>
+                <li>或直接把豆瓣导出的 <code>.csv</code> 文件拖进本页面任意位置，即刻生成你的世界阅读版图。</li>
               </ol>
             </details>
           </div>
@@ -418,7 +428,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
   </div>
 
-  <script src="./data.js?v=27"></script>
-  <script src="./app.js?v=27"></script>
+  <script src="./data.js?v=28"></script>
+  <script src="./app.js?v=28"></script>
 </body>
 </html>

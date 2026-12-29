@@ -4601,10 +4601,68 @@
       exportSVG();
     });
 
-    // Companion Browser Extension Receiver (Douban / WeRead one-click sync)
+    // Companion Browser Extension Two-Way Handshake & Sync Receiver (Read List v1.1+)
+    let extConnected = false;
+    const extStatusEl = document.getElementById("extSyncStatus");
+    const extDirectActions = document.getElementById("extDirectActions");
+    const extInstallGuide = document.getElementById("extInstallGuide");
+    const btnSyncDoubanDirect = document.getElementById("btnSyncDoubanDirect");
+    const btnSyncWeReadDirect = document.getElementById("btnSyncWeReadDirect");
+    const chkDirectWeReadFinished = document.getElementById("chkDirectWeReadFinished");
+
+    const markExtensionReady = () => {
+      if (extConnected) return;
+      extConnected = true;
+      if (extStatusEl) {
+        extStatusEl.classList.add("is-connected");
+        extStatusEl.innerHTML = `<span class="sync-dot" aria-hidden="true"></span><span>已连接 Read List 插件 · 点下方按钮一键同步</span>`;
+      }
+      if (extDirectActions) extDirectActions.classList.remove("hidden");
+      if (extInstallGuide) extInstallGuide.classList.add("hidden");
+    };
+
+    if (document.documentElement.dataset.readlistExt) {
+      markExtensionReady();
+    } else {
+      window.postMessage({ type: "READLIST_PING" }, "*");
+    }
+
+    el.btnImport.addEventListener("click", () => {
+      if (!extConnected) window.postMessage({ type: "READLIST_PING" }, "*");
+    });
+    if (el.btnDemoBanner) {
+      el.btnDemoBanner.addEventListener("click", () => {
+        if (!extConnected) window.postMessage({ type: "READLIST_PING" }, "*");
+      });
+    }
+
+    if (btnSyncDoubanDirect) {
+      btnSyncDoubanDirect.addEventListener("click", () => {
+        window.postMessage({ type: "READLIST_START_SYNC", platform: "douban" }, "*");
+        showToast("正在打开豆瓣「读过」，登录后将自动同步回本页…", 3600);
+      });
+    }
+    if (btnSyncWeReadDirect) {
+      btnSyncWeReadDirect.addEventListener("click", () => {
+        window.postMessage({
+          type: "READLIST_START_SYNC",
+          platform: "weread",
+          onlyFinished: Boolean(chkDirectWeReadFinished && chkDirectWeReadFinished.checked)
+        }, "*");
+        showToast("正在打开微信读书，扫码登录后将自动同步回本页…", 3600);
+      });
+    }
+
     window.addEventListener("message", (event) => {
       const data = event && event.data;
-      if (!data || data.type !== "RTT_SYNC_BOOKS" || !Array.isArray(data.books)) return;
+      if (!data) return;
+
+      if (data.type === "READLIST_EXT_READY") {
+        markExtensionReady();
+        return;
+      }
+
+      if (data.type !== "RTT_SYNC_BOOKS" || !Array.isArray(data.books)) return;
       const normalized = data.books
         .filter(b => b && b.title && b.title !== "被封禁的图书" && b.title !== "未知图书")
         .map((b, i) => {
@@ -4628,13 +4686,15 @@
           };
         });
       if (normalized.length === 0) return;
+      closeModals();
+      closeDrawer();
       const { added, merged } = mergeBooksSmart(normalized, "append");
       const srcName = data.source || "插件";
-      const extStatus = document.getElementById("extSyncStatus");
-      if (extStatus) {
-        extStatus.innerHTML = `<span class="sync-dot"></span><span>已从${escapeHtml(srcName)}同步 · 新增 ${added} 本${merged > 0 ? `，合并 ${merged} 本` : ""}</span>`;
+      if (extStatusEl) {
+        extStatusEl.classList.add("is-connected");
+        extStatusEl.innerHTML = `<span class="sync-dot" aria-hidden="true"></span><span>已从${escapeHtml(srcName)}同步 · 新增 ${added} 本${merged > 0 ? `，合并 ${merged} 本` : ""}</span>`;
       }
-      showToast(`已从${srcName}同步：新增 ${added} 本${merged > 0 ? `，智能去重合并 ${merged} 本` : ""}`, 4000);
+      showToast(`已从${srcName}同步：新增 ${added} 本${merged > 0 ? `，智能去重合并 ${merged} 本` : ""}`, 4200);
     });
 
     // Keyboard Shortcuts

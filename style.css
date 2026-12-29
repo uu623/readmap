@@ -1878,7 +1878,44 @@ html, body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #3d8c6e;
+  background: #b58c52;
+}
+
+.sync-pill.is-connected .sync-dot {
+  background: #3b7d63;
+  box-shadow: 0 0 0 3px rgba(59, 125, 99, 0.18);
+}
+
+.sync-direct-actions {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(30, 73, 104, 0.09);
+}
+
+.sync-direct-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sync-direct-btns .pill-btn {
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.sync-direct-opt {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.sync-direct-opt input {
+  accent-color: var(--ink-primary);
+  cursor: pointer;
 }
 
 .sync-guide {

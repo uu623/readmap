@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 · ReadMap &amp; readbook_list_get</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #fcfaf6;
+      --ink: #22303c;
+      --muted: #5a6d7c;
+      --primary: #1e4968;
+      --line: rgba(30, 73, 104, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", sans-serif;
+      line-height: 1.75;
+      padding: 40px 20px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 12px 32px rgba(20, 44, 62, 0.06);
+    }
+    h1 {
+      font-family: Georgia, "Songti SC", serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-size: 16px;
+      color: var(--primary);
+      margin: 22px 0 8px;
+    }
+    p, li {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    .badge {
+      display: inline-block;
+      background: rgba(30, 73, 104, 0.1);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">100% 本地运行 · 零服务器 · 零隐私收集</span>
+    <h1>Privacy Policy / 隐私政策</h1>
+    <p class="sub">适用于 <strong>readbook_list_get</strong> 浏览器扩展程序及配套网页应用 <strong>ReadMap</strong>（最后更新：2026 年 12 月）</p>
+
+    <h2>1. 核心承诺（Zero Data Collection）</h2>
+    <p><strong>readbook_list_get</strong> 与 <strong>ReadMap</strong> 是纯前端、零后端服务器的个人开源工具。我们<strong>不收集、不存储、不传输、不出售</strong>任何用户的个人身份信息、账号凭证或阅读数据。</p>
+
+    <h2>2. 扩展程序读取的数据及本地用途</h2>
+    <p>仅当用户主动点击扩展图标中的「读取书单」按钮时，扩展会在用户当前浏览器会话内读取以下公开页面信息：</p>
+    <ul>
+      <li><strong>豆瓣读书（book.douban.com）</strong>：用户自己「读过」列表中的书名、作者、封面链接、个人评分、标记日期与个人短评。</li>
+      <li><strong>微信读书（weread.qq.com）</strong>：用户自己书架中的书名、作者、封面链接与阅读进度/状态。</li>
+    </ul>
+    <p>上述数据仅临时保存于用户本地浏览器的 <code>chrome.storage.local</code>，并在用户主动点击「同步到 ReadMap」时，通过浏览器本地消息机制传递至用户打开的 ReadMap 页面（同样仅存于用户本机 <code>localStorage</code>）用于渲染个人阅读地图，或由用户自行导出为本地 CSV 文件。</p>
+
+    <h2>3. 权限使用说明（Permissions Justification）</h2>
+    <ul>
+      <li><code>activeTab</code> 与 <code>scripting</code>：仅在用户点击触发时，向当前打开的豆瓣读书、微信读书或 ReadMap 标签页注入一次性提取/桥接脚本。</li>
+      <li><code>storage</code>：在用户本机缓存最近一次读取的书单与目标 ReadMap 网址设置，避免重复抓取。</li>
+      <li><code>tabs</code>：用于定位或打开 ReadMap 标签页以接收同步的书单数据。</li>
+      <li><code>host_permissions</code>：仅限于 <code>book.douban.com</code>、<code>weread.qq.com</code> 以及配套的 ReadMap 网页域名。</li>
+    </ul>
+
+    <h2>4. 第三方共享与追踪声明</h2>
+    <p>本扩展不包含任何第三方分析统计（Analytics）、广告追踪（Ads）或远程代码执行，也不会向开发者或任何第三方服务器发送任何请求。</p>
+
+    <h2>5. 联系方式（Contact）</h2>
+    <p>如对本隐私政策或扩展权限有任何疑问，欢迎联系开发者：<a href="mailto:zzzzznhaa@gmail.com">zzzzznhaa@gmail.com</a>。</p>
+  </main>
+</body>
+</html>

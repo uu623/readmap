@@ -90,7 +90,8 @@
       <li><code>activeTab</code> 与 <code>scripting</code>：仅在用户点击触发时，向当前打开的豆瓣读书、微信读书或 ReadMap 标签页注入一次性提取/桥接脚本。</li>
       <li><code>storage</code>：在用户本机缓存最近一次读取的书单与目标 ReadMap 网址设置，避免重复抓取。</li>
       <li><code>tabs</code>：用于定位或打开 ReadMap 标签页以接收同步的书单数据。</li>
-      <li><code>host_permissions</code>：仅限于 <code>book.douban.com</code>、<code>weread.qq.com</code> 以及配套的 ReadMap 网页域名。</li>
+      <li><code>declarativeNetRequestWithHostAccess</code>：仅在 ReadMap 网页加载书籍封面图片时，于本地补充合法来源请求头，以确保豆瓣与微信读书书封及高清导出正常显示。</li>
+      <li><code>host_permissions</code>：仅限于 <code>book.douban.com</code>、<code>*.doubanio.com</code>、<code>weread.qq.com</code>、<code>*.weread.qq.com</code>、<code>*.myqcloud.com</code> 以及配套的 ReadMap 网页域名。</li>
     </ul>
 
     <h2>4. 第三方共享与追踪声明</h2>
